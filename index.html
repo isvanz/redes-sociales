@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Todos los enlaces de ISVANZ en un solo lugar.">
+  <title>ISVANZ — Links</title>
+
+  <!-- Tipografía geométrica/futurista -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <section class="profile" aria-label="Perfil de ISVANZ">
+      <div class="brand">ISVANZ</div>
+      <p class="tagline">MIS REDES · MIS CONTENIDOS · MI MUNDO</p>
+    </section>
+
+    <nav class="links" aria-label="Enlaces de ISVANZ">
+      <!-- Sustituye cada href="#" por la URL de tu perfil -->
+      <a class="link-card" href="#" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+        <span>YouTube</span>
+        <i class="fa-solid fa-arrow-up-right-from-square external" aria-hidden="true"></i>
+      </a>
+
+      <a class="link-card" href="#" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-twitch" aria-hidden="true"></i>
+        <span>Twitch</span>
+        <i class="fa-solid fa-arrow-up-right-from-square external" aria-hidden="true"></i>
+      </a>
+
+      <a class="link-card" href="#" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+        <span>TikTok</span>
+        <i class="fa-solid fa-arrow-up-right-from-square external" aria-hidden="true"></i>
+      </a>
+
+      <a class="link-card" href="#" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+        <span>Instagram</span>
+        <i class="fa-solid fa-arrow-up-right-from-square external" aria-hidden="true"></i>
+      </a>
+
+      <a class="link-card" href="#" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-discord" aria-hidden="true"></i>
+        <span>Discord</span>
+        <i class="fa-solid fa-arrow-up-right-from-square external" aria-hidden="true"></i>
+      </a>
+    </nav>
+
+    <footer class="footer">
+      <span class="footer-line"></span>
+      <p>© <span id="year"></span> ISVANZ</p>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
