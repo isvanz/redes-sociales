@@ -1,0 +1,230 @@
+/* ISVANZ — Linktree minimalista blanco y negro */
+
+:root {
+  color-scheme: dark;
+  --background: #000000;
+  --foreground: #ffffff;
+  --muted: #a7a7a7;
+  --border: #343434;
+  --hover: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--background);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.075), transparent 42%),
+    var(--background);
+  color: var(--foreground);
+  font-family: "Orbitron", "Arial", sans-serif;
+}
+
+.page {
+  width: min(100% - 36px, 560px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 82px 0 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.brand {
+  display: inline-block;
+  color: #fff;
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(2.7rem, 11vw, 4.7rem);
+  font-weight: 900;
+  letter-spacing: 0.035em;
+  line-height: 1.1;
+  text-shadow: 0 0 24px rgba(255, 255, 255, 0.12);
+}
+
+.tagline {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1.8;
+}
+
+.links {
+  width: 100%;
+  display: grid;
+  gap: 14px;
+}
+
+.link-card {
+  min-height: 62px;
+  display: grid;
+  grid-template-columns: 30px 1fr 18px;
+  align-items: center;
+  gap: 14px;
+  padding: 0 21px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--foreground);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  transition: background 180ms ease, color 180ms ease,
+              border-color 180ms ease, transform 180ms ease;
+}
+
+.link-card > i:first-child {
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+.link-card .external {
+  color: #777;
+  font-size: 0.75rem;
+  text-align: right;
+  transition: color 180ms ease;
+}
+
+.link-card:hover,
+.link-card:focus-visible {
+  outline: none;
+  border-color: var(--foreground);
+  background: var(--hover);
+  color: var(--background);
+  transform: translateY(-2px);
+}
+
+.link-card:hover .external,
+.link-card:focus-visible .external {
+  color: var(--background);
+}
+
+.link-card:focus-visible {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+}
+
+.footer {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 54px;
+  text-align: center;
+}
+
+.footer-line {
+  display: block;
+  width: 42px;
+  height: 1px;
+  margin: 0 auto 17px;
+  background: #555;
+}
+
+.footer p {
+  margin: 0;
+  color: #777;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+@media (max-width: 420px) {
+  .page {
+    padding-top: 64px;
+  }
+
+  .profile {
+    margin-bottom: 30px;
+  }
+
+  .tagline {
+    font-size: 0.53rem;
+    letter-spacing: 0.13em;
+  }
+
+  .link-card {
+    min-height: 58px;
+    padding: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* Animaciones controladas por script.js */
+.js .profile,
+.js .link-card {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 650ms ease,
+    transform 650ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.js .link-card {
+  transition-delay: var(--enter-delay, 0ms);
+}
+
+.js .profile.is-visible,
+.js .link-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.link-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.link-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    220px circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+    rgba(255, 255, 255, 0.12),
+    transparent 70%
+  );
+  transition: opacity 180ms ease;
+}
+
+.link-card:hover::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .profile,
+  .js .link-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
